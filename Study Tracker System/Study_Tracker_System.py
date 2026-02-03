@@ -39,7 +39,11 @@ def Add_Course():
         if Course_Name in Subjects:
             print("This course already exists")
         else:     
-            Credit_Hours = int(input("Enter the number of credit hours for this course: "))
+            try:
+              Credit_Hours = int(input("Enter the number of credit hours for this course: "))
+            except ValueError:
+                print("Credit hours must be a number")
+                return
             if Validation(CrHrs = Credit_Hours) == 1:
                 Subjects[Course_Name] = {
                 "CrHrs": Credit_Hours,
@@ -108,7 +112,11 @@ def View_Data():
         "7- View number of unstudied lectures for a specific course\n"
         "8- View lectures of a specific course")
     
-    User_Choice = int(input("Your choice: "))
+    try:
+        User_Choice = int(input("Your choice: "))
+    except ValueError:
+        print("Please enter a valid number")
+        return
     
     match User_Choice:
         case 1:
@@ -158,7 +166,11 @@ def Edit_Data():
     print("1- Edit course name\n"
         "2- Edit lecture name for a specific course\n"
         "3- Edit state of a lectures (studied or not studied) for a specific course")
-    User_Choice = int(input("Your choice: "))
+    try:
+        User_Choice = int(input("Your choice: "))
+    except ValueError:
+        print("Please enter a valid number")
+        return
     with open("Data.json", "r", encoding = "utf-8") as Data:
             Subjects = json.load(Data)
     match User_Choice:
@@ -236,7 +248,11 @@ def Delete_Data():
     print("1- Delete course\n"
         "2- Delete lecture\n"
         "3- Delete all data")
-    User_Choice = int(input("Your choice: "))
+    try:
+        User_Choice = int(input("Your choice: "))
+    except ValueError:
+        print("Please enter a valid number")
+        return
     with open("Data.json", "r", encoding = "utf-8") as Data:
             Subjects = json.load(Data)
     match User_Choice:
@@ -308,7 +324,12 @@ while (User_Choice != 0):
         "4- Edit data\n"    
         "5- Delete data\n"   
         "0- Exit")            
-    User_Choice = int(input("Your choice: "))
+    try:
+        User_Choice = int(input("Your choice: "))
+    except ValueError:
+        print("Please enter a valid number")
+        continue
+
     
     match User_Choice:
         case 1: Add_Course()
